@@ -11,12 +11,21 @@ from new_db import get_new_captures, save_new_capture
 from utils import generate_ivs, apply_ivs
 
 STARTER_CHOICES = 3
-_json_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "json", "starters.json")
+SHINY_RATE = 1 / 1  # même taux que la pêche et les actus
+_json_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "json")
+_json_path = os.path.join(_json_dir, "starters.json")
+_shiny_json_path = os.path.join(_json_dir, "starter_shiny.json")
 
 
 def load_starters() -> list:
     with open(_json_path, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_shiny_starters() -> dict:
+    # Index par nom : même espèce, sprite shiny
+    with open(_shiny_json_path, "r", encoding="utf-8") as f:
+        return {p["name"]: p for p in json.load(f)}
 
 
 class StarterButton(Button):
@@ -58,6 +67,7 @@ class StarterView(View):
 
 def setup_starter(bot):
     starters = load_starters()
+    shiny_starters = load_shiny_starters()
 
     @bot.command(name="starter")
     async def starter(ctx):
@@ -68,9 +78,15 @@ def setup_starter(bot):
         if not starters:
             await ctx.send("❌ Aucun Pokémon de départ n'est configuré (json/starters.json).")
             return
-        choices = random.sample(starters, min(STARTER_CHOICES, len(starters)))
-        names = "\n".join(f"• **{p['name']}**" for p in choices)
+        # Chaque choix peut sortir en shiny : le roll est fait ici, donc affichage et sauvegarde concordent
+        choices = []  # (poke, is_shiny)
+        for p in random.sample(starters, min(STARTER_CHOICES, len(starters))):
+            is_shiny = random.random() < SHINY_RATE and p["name"] in shiny_starters
+            choices.append((shiny_starters[p["name"]] if is_shiny else p, is_shiny))
+        names = "\n".join(
+            f"• **{'✨ ' if s else ''}{p['name']}**" for p, s in choices
+        )
         await ctx.send(
             f"🎁 {ctx.author.mention}, choisis ton Pokémon de départ :\n{names}",
-            view=StarterView(ctx.author.id, choices),
+            view=StarterView(ctx.author.id, [p for p, _ in choices]),
         )
