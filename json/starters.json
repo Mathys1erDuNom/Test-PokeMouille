@@ -1,0 +1,611 @@
+[
+  {
+    "name": "Bulbizarre",
+    "type": [
+      "plante",
+      "poison"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+    "attacks": [
+      "Fouet Lianes",
+      "Charge",
+      "Bomb-Beurk"
+    ],
+    "stats": {
+      "hp": 45,
+      "attack": 49,
+      "special_attack": 65,
+      "speed": 45,
+      "defense": 49,
+      "special_defense": 65
+    },
+    "current_xp": 0,
+    "xp_evo": 318,
+    "evo": {
+      "name": "Herbizarre",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Salameche",
+    "type": [
+      "feu"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png",
+    "attacks": [
+      "Griffe",
+      "Flammeche"
+    ],
+    "stats": {
+      "hp": 39,
+      "attack": 52,
+      "special_attack": 60,
+      "speed": 65,
+      "defense": 43,
+      "special_defense": 50
+    },
+    "current_xp": 0,
+    "xp_evo": 309,
+    "evo": {
+      "name": "Reptincel",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Carapuce",
+    "type": [
+      "eau"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png",
+    "attacks": [
+      "Pistolet a O",
+      "Charge"
+    ],
+    "stats": {
+      "hp": 44,
+      "attack": 48,
+      "special_attack": 50,
+      "speed": 43,
+      "defense": 65,
+      "special_defense": 64
+    },
+    "current_xp": 0,
+    "xp_evo": 314,
+    "evo": {
+      "name": "Carabaffe",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Pikachu",
+    "type": [
+      "electrique"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+    "attacks": [
+      "Eclair",
+      "Charge"
+    ],
+    "stats": {
+      "hp": 35,
+      "attack": 55,
+      "special_attack": 50,
+      "speed": 90,
+      "defense": 40,
+      "special_defense": 50
+    },
+    "current_xp": 0,
+    "xp_evo": 320,
+    "evo": {
+      "name": "Raichu",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Evoli",
+    "type": [
+      "normal"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png",
+    "attacks": [
+      "Charge",
+      "Morsure"
+    ],
+    "stats": {
+      "hp": 55,
+      "attack": 55,
+      "special_attack": 50,
+      "speed": 55,
+      "defense": 50,
+      "special_defense": 65
+    },
+    "current_xp": 0,
+    "xp_evo": 330,
+    "evo": {
+      "name": "pas evo",
+      "file": "pas evo"
+    }
+  },
+  {
+    "name": "Aspicot",
+    "type": [
+      "insecte"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png",
+    "attacks": [
+      "Dard-Venin",
+      "Picpic"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 35,
+      "special_attack": 20,
+      "speed": 50,
+      "defense": 30,
+      "special_defense": 20
+    },
+    "current_xp": 0,
+    "xp_evo": 195,
+    "evo": {
+      "name": "Coconfort",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Roucool",
+    "type": [
+      "normal",
+      "vol"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/16.png",
+    "attacks": [
+      "Charge",
+      "Pique"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 45,
+      "special_attack": 35,
+      "speed": 56,
+      "defense": 40,
+      "special_defense": 35
+    },
+    "current_xp": 0,
+    "xp_evo": 251,
+    "evo": {
+      "name": "Roucoups",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Rattata",
+    "type": [
+      "normal"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/19.png",
+    "attacks": [
+      "Morsure",
+      "Griffe",
+      "Queue de fer"
+    ],
+    "stats": {
+      "hp": 30,
+      "attack": 56,
+      "special_attack": 35,
+      "speed": 72,
+      "defense": 35,
+      "special_defense": 35
+    },
+    "current_xp": 0,
+    "xp_evo": 263,
+    "evo": {
+      "name": "Rattatac",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Nosferapti",
+    "type": [
+      "vol",
+      "poison"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/41.png",
+    "attacks": [
+      "Morsure",
+      "Dard-Venin"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 45,
+      "special_attack": 30,
+      "speed": 55,
+      "defense": 35,
+      "special_defense": 40
+    },
+    "current_xp": 0,
+    "xp_evo": 245,
+    "evo": {
+      "name": "Nosferalto",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Ptitard",
+    "type": [
+      "eau"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/60.png",
+    "attacks": [
+      "Pistolet a O",
+      "Charge"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 50,
+      "special_attack": 40,
+      "speed": 40,
+      "defense": 40,
+      "special_defense": 40
+    },
+    "current_xp": 0,
+    "xp_evo": 250,
+    "evo": {
+      "name": "Tetarte",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Abo",
+    "type": [
+      "poison"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/23.png",
+    "attacks": [
+      "Bomb-Beurk",
+      "Charge"
+    ],
+    "stats": {
+      "hp": 35,
+      "attack": 60,
+      "special_attack": 65,
+      "speed": 55,
+      "defense": 44,
+      "special_defense": 54
+    },
+    "current_xp": 0,
+    "xp_evo": 313,
+    "evo": {
+      "name": "Arbok",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Machoc",
+    "type": [
+      "combat"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png",
+    "attacks": [
+      "Charge",
+      "Poing Karate"
+    ],
+    "stats": {
+      "hp": 70,
+      "attack": 80,
+      "special_attack": 35,
+      "speed": 35,
+      "defense": 50,
+      "special_defense": 35
+    },
+    "current_xp": 0,
+    "xp_evo": 305,
+    "evo": {
+      "name": "Machopeur",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Rondoudou",
+    "type": [
+      "normal",
+      "fee"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png",
+    "attacks": [
+      "Pouvoir Lunaire",
+      "Charge"
+    ],
+    "stats": {
+      "hp": 115,
+      "attack": 45,
+      "special_attack": 45,
+      "speed": 20,
+      "defense": 20,
+      "special_defense": 25
+    },
+    "current_xp": 0,
+    "xp_evo": 270,
+    "evo": {
+      "name": "Grodoudou",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Magicarpe",
+    "type": [
+      "eau"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/129.png",
+    "attacks": [
+      "Trempette"
+    ],
+    "stats": {
+      "hp": 20,
+      "attack": 10,
+      "special_attack": 15,
+      "speed": 80,
+      "defense": 55,
+      "special_defense": 20
+    },
+    "current_xp": 0,
+    "xp_evo": 200,
+    "evo": {
+      "name": "Léviator",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Ponyta",
+    "type": [
+      "feu"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/77.png",
+    "attacks": [
+      "Charge",
+      "Flammeche"
+    ],
+    "stats": {
+      "hp": 50,
+      "attack": 85,
+      "special_attack": 65,
+      "speed": 90,
+      "defense": 55,
+      "special_defense": 65
+    },
+    "current_xp": 0,
+    "xp_evo": 410,
+    "evo": {
+      "name": "Galopa",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Racaillou",
+    "type": [
+      "roche",
+      "sol"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/74.png",
+    "attacks": [
+      "Charge",
+      "Lance-Pierre"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 80,
+      "special_attack": 30,
+      "speed": 20,
+      "defense": 100,
+      "special_defense": 30
+    },
+    "current_xp": 0,
+    "xp_evo": 300,
+    "evo": {
+      "name": "Gravalanch",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Ramoloss",
+    "type": [
+      "eau",
+      "psy"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/79.png",
+    "attacks": [
+      "Pistolet a O",
+      "Choc Psy"
+    ],
+    "stats": {
+      "hp": 90,
+      "attack": 65,
+      "special_attack": 75,
+      "speed": 15,
+      "defense": 65,
+      "special_defense": 110
+    },
+    "current_xp": 0,
+    "xp_evo": 420,
+    "evo": {
+      "name": "Flagadoss",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Tentacool",
+    "type": [
+      "eau",
+      "poison"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/72.png",
+    "attacks": [
+      "Pistolet a O",
+      "Dard-Venin"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 40,
+      "special_attack": 50,
+      "speed": 70,
+      "defense": 35,
+      "special_defense": 100
+    },
+    "current_xp": 0,
+    "xp_evo": 335,
+    "evo": {
+      "name": "Tentacruel",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Onix",
+    "type": [
+      "roche",
+      "sol"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/95.png",
+    "attacks": [
+      "Lance-Pierre",
+      "Seisme"
+    ],
+    "stats": {
+      "hp": 35,
+      "attack": 45,
+      "special_attack": 30,
+      "speed": 70,
+      "defense": 160,
+      "special_defense": 45
+    },
+    "current_xp": 0,
+    "xp_evo": 385,
+    "evo": {
+      "name": "Steelix",
+      "file": "pokemon_gen2_normal.json"
+    }
+  },
+  {
+    "name": "Krabby",
+    "type": [
+      "eau"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/98.png",
+    "attacks": [
+      "Pince",
+      "Charge"
+    ],
+    "stats": {
+      "hp": 30,
+      "attack": 105,
+      "special_attack": 25,
+      "speed": 50,
+      "defense": 90,
+      "special_defense": 25
+    },
+    "current_xp": 0,
+    "xp_evo": 325,
+    "evo": {
+      "name": "Krabboss",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Voltorbe",
+    "type": [
+      "electrique"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/100.png",
+    "attacks": [
+      "Eclair",
+      "Charge"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 30,
+      "special_attack": 55,
+      "speed": 100,
+      "defense": 50,
+      "special_defense": 55
+    },
+    "current_xp": 0,
+    "xp_evo": 330,
+    "evo": {
+      "name": "Électrode",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Smogo",
+    "type": [
+      "poison"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/109.png",
+    "attacks": [
+      "Bomb-Beurk"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 65,
+      "special_attack": 40,
+      "speed": 35,
+      "defense": 95,
+      "special_defense": 45
+    },
+    "current_xp": 0,
+    "xp_evo": 320,
+    "evo": {
+      "name": "Smogogo",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Goupix",
+    "type": [
+      "feu"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/37.png",
+    "attacks": [
+      "Griffe",
+      "Flammeche"
+    ],
+    "stats": {
+      "hp": 38,
+      "attack": 41,
+      "special_attack": 50,
+      "speed": 65,
+      "defense": 40,
+      "special_defense": 65
+    },
+    "current_xp": 0,
+    "xp_evo": 299,
+    "evo": {
+      "name": "Feunard",
+      "file": "pokemon_gen1_normal.json"
+    }
+  },
+  {
+    "name": "Mystherbe",
+    "type": [
+      "plante",
+      "poison"
+    ],
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/43.png",
+    "attacks": [
+      "Fouet Lianes",
+      "Bomb-Beurk"
+    ],
+    "stats": {
+      "hp": 50,
+      "attack": 52,
+      "special_attack": 40,
+      "speed": 35,
+      "defense": 48,
+      "special_defense": 65
+    },
+    "current_xp": 0,
+    "xp_evo": 290,
+    "evo": {
+      "name": "Ortide",
+      "file": "pokemon_gen1_normal.json"
+    }
+  }
+]

@@ -18,7 +18,7 @@ WEEKLY_POOL = ["climat", "raid", "rocket", "forme_regionale"]
 
 # État en mémoire : volontairement perdu au redémarrage (le tirage ne survit pas).
 # Rocket, lui, est stocké en base (event_status) pour garder son cooldown de 2 mois.
-state = {"started": False, "next_draw": None, "current": None, "ends_at": None, "raid_day": None}
+state = {"started": False, "next_draw": None, "current": None, "ends_at": None, "raid_day": None, "draws": 0}
 
 
 def _now():
@@ -59,7 +59,10 @@ def _end_current(bot):
 
 async def _draw(bot, channel):
     _end_current(bot)
-    pool = [e for e in WEEKLY_POOL if e != "rocket" or rocket_cooldown_remaining() is None]
+    # Rocket jamais au premier tirage (et pas pendant son cooldown)
+    no_rocket = state["draws"] == 0 or rocket_cooldown_remaining() is not None
+    pool = [e for e in WEEKLY_POOL if e != "rocket" or not no_rocket]
+    state["draws"] += 1
     choice = random.choice(pool)
 
     if choice == "climat":
