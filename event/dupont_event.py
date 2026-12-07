@@ -6,7 +6,6 @@ import random
 import io
 from BDD.inventory_db import get_inventory, use_item
 from BDD.money_db import add_money, remove_money, get_balance
-from utils import is_croco
 
 from discord.ui import View, Button, Select
 
@@ -500,7 +499,6 @@ async def run_interaction_personnage(channel: discord.TextChannel, riche_or_not:
 def setup_dupont_command(bot, authorized_user_id=None):
 
     @bot.command(name="event_dupont")
-    @is_croco()
     async def event_dupont(ctx, type_event: str = None):
         if authorized_user_id is not None and ctx.author.id != authorized_user_id:
             await ctx.send("⛔ Tu n'as pas la permission d'utiliser cette commande.")
