@@ -1,6 +1,6 @@
 [
     {
-        "name": "Lixy",
+        "name": "Lixy_shiny",
         "type": [
             "electrique"
         ],
@@ -25,7 +25,7 @@
         }
     },
     {
-        "name": "Mascaïman",
+        "name": "Mascaïman_shiny",
         "type": [
             "sol",
             "tenebres"
@@ -52,7 +52,7 @@
         }
     },
     {
-        "name": "Griknot",
+        "name": "Griknot_shiny",
         "type": [
             "dragon",
             "sol"
@@ -78,7 +78,7 @@
         }
     },
     {
-        "name": "Tarsal",
+        "name": "Tarsal_shiny",
         "type": [
             "psy",
             "fee"
@@ -104,7 +104,7 @@
         }
     },
     {
-        "name": "Charpenti",
+        "name": "Charpenti_shiny",
         "type": [
             "combat"
         ],
@@ -130,7 +130,7 @@
         }
     },
     {
-        "name": "Machoc",
+        "name": "Machoc_shiny",
         "type": [
             "combat"
         ],
@@ -155,7 +155,7 @@
         }
     },
     {
-        "name": "Rozbouton",
+        "name": "Rozbouton_shiny",
         "type": [
             "plante",
             "poison"

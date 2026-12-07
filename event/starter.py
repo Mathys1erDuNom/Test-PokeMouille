@@ -10,8 +10,8 @@ from discord.ui import View, Button
 from new_db import get_new_captures, save_new_capture
 from utils import generate_ivs, apply_ivs
 
-STARTER_CHOICES = 3
-SHINY_RATE = 1 / 1  # même taux que la pêche et les actus
+STARTER_CHOICES = 3 # nombre de choix
+SHINY_RATE = 1 / 1  # taux de shiny 
 _json_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "json")
 _json_path = os.path.join(_json_dir, "starters.json")
 _shiny_json_path = os.path.join(_json_dir, "starter_shiny.json")
@@ -23,9 +23,9 @@ def load_starters() -> list:
 
 
 def load_shiny_starters() -> dict:
-    # Index par nom : même espèce, sprite shiny
+    # Index par nom de base (sans "_shiny") : même espèce que starters.json, sprite shiny
     with open(_shiny_json_path, "r", encoding="utf-8") as f:
-        return {p["name"]: p for p in json.load(f)}
+        return {p["name"].removesuffix("_shiny"): p for p in json.load(f)}
 
 
 class StarterButton(Button):
