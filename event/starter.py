@@ -11,7 +11,7 @@ from new_db import get_new_captures, save_new_capture
 from utils import generate_ivs, apply_ivs
 
 STARTER_CHOICES = 3 # nombre de choix
-SHINY_RATE = 1 / 1  # taux de shiny 
+SHINY_RATE = 1 / 2  # taux de shiny 
 _json_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "json")
 _json_path = os.path.join(_json_dir, "starters.json")
 _shiny_json_path = os.path.join(_json_dir, "starter_shiny.json")
