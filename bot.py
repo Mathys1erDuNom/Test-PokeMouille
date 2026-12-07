@@ -1619,6 +1619,7 @@ async def police(ctx):
 
 
 @bot.command()
+@is_croco()
 async def timeevent(ctx):
     global next_event_time, next_event_name
 
