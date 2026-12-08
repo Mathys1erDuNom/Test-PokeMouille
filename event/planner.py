@@ -4,9 +4,11 @@ from datetime import datetime, timedelta
 
 import pytz
 
+from BDD.event_status_db import is_event_active, set_event_active
 from event.event_climatique import _climate_loop
 from event.event_rocket import open_rocket_event, rocket_cooldown_remaining
 from event.forme_regionale import activate_forme_regionale, deactivate_forme_regionale
+from utils import is_croco
 
 TIMEZONE = pytz.timezone("Europe/Paris")
 CYCLE = timedelta(days=14) # 14 days    # un tirage toutes les 2 semaines
@@ -18,7 +20,7 @@ WEEKLY_POOL = ["climat", "raid", "rocket", "forme_regionale"]
 
 # État en mémoire : volontairement perdu au redémarrage (le tirage ne survit pas).
 # Rocket, lui, est stocké en base (event_status) pour garder son cooldown de 2 mois.
-state = {"started": False, "next_draw": None, "current": None, "ends_at": None, "raid_day": None, "draws": 0}
+state = {"started": False, "next_draw": None, "current": None, "ends_at": None, "raid_day": None, "draws": 0, "forced": None}
 
 
 def _now():
@@ -62,7 +64,8 @@ async def _draw(bot, channel):
     # Rocket jamais au premier tirage (et pas pendant son cooldown)
     no_rocket = state["draws"] == 0 or rocket_cooldown_remaining() is not None
     pool = [e for e in WEEKLY_POOL if e != "rocket" or not no_rocket]
-    choice = random.choice(pool)
+    choice = state["forced"] or random.choice(pool)  # forced : choisi par !prochainevent
+    state["forced"] = None
     state["draws"] += 1
 
     if choice == "climat":
@@ -119,3 +122,38 @@ async def planner_loop(bot, channel_id):
             asyncio.ensure_future(bot.run_raid())
 
         await asyncio.sleep(TICK_SECONDS)
+
+
+def setup_planner(bot):
+    @bot.command(name="prochainevent")
+    @is_croco()
+    async def prochainevent(ctx, nom: str):
+        """Choisit le prochain event et le lance dans les 30 secondes (climat, raid, rocket, forme_regionale)."""
+        if nom not in WEEKLY_POOL:
+            await ctx.send(f"❌ Event inconnu. Choix : {', '.join(WEEKLY_POOL)}")
+            return
+        state["forced"] = nom
+        state["next_draw"] = _now()
+        await ctx.send(f"✅ Prochain event : **{nom}** (lancé dans moins de {TICK_SECONDS} secondes).")
+
+    @bot.command(name="finevent")
+    @is_croco()
+    async def finevent(ctx):
+        """Termine l'event en cours (semaine ou Rocket)."""
+        name = _end_current(bot)
+        if name is None and is_event_active("rocket"):
+            set_event_active("rocket", False)
+            name = "rocket"
+        if name is None:
+            await ctx.send("❌ Aucun event en cours.")
+            return
+        await ctx.send(f"🏁 Event **{name}** terminé.")
+
+    @bot.command(name="statutevent")
+    @is_croco()
+    async def statutevent(ctx):
+        """Affiche l'event en cours et le prochain tirage."""
+        current = state["current"] or ("rocket" if is_event_active("rocket") else "aucun")
+        nxt = state["forced"] or "tirage aléatoire"
+        when = state["next_draw"].strftime("%d/%m %H:%M") if state["next_draw"] else "non planifié"
+        await ctx.send(f"📅 En cours : **{current}**\n⏭️ Prochain : **{nxt}** (tirage prévu {when})")

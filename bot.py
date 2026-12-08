@@ -1459,7 +1459,8 @@ setup_chenil(bot,TEXT_CHANNEL_ID)
 setup_raid(bot)
 from event.starter import setup_starter
 setup_starter(bot)
-from event.planner import planner_loop
+from event.planner import planner_loop, setup_planner
+setup_planner(bot)
 riche_or_not = True
 
 async def auto_event_loop():
