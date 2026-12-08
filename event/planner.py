@@ -1,5 +1,6 @@
 import asyncio
 import random
+import re
 from datetime import datetime, timedelta
 
 import pytz
@@ -124,30 +125,54 @@ async def planner_loop(bot, channel_id):
         await asyncio.sleep(TICK_SECONDS)
 
 
+def _parse_quand(texte):
+    """'maintenant', '30m' / '2h' / '3j' (dans X), ou 'JJ/MM HH:MM' (heure de Paris). None si invalide ou passé."""
+    if texte == "maintenant":
+        return _now()
+    m = re.fullmatch(r"(\d+)([mhj])", texte)
+    if m:
+        n = int(m[1])
+        delta = {"m": timedelta(minutes=n), "h": timedelta(hours=n), "j": timedelta(days=n)}[m[2]]
+        return _now() + delta
+    try:
+        when = TIMEZONE.localize(datetime.strptime(f"{texte} {_now().year}", "%d/%m %H:%M %Y"))
+    except ValueError:
+        return None
+    return when if when > _now() else None
+
+
 def setup_planner(bot):
     @bot.command(name="prochainevent")
     @is_croco()
-    async def prochainevent(ctx, nom: str):
-        """Choisit le prochain event et le lance dans les 30 secondes (climat, raid, rocket, forme_regionale)."""
+    async def prochainevent(ctx, nom: str, quand: str = "maintenant"):
+        """Choisit le prochain event et l'heure du tirage (climat, raid, rocket, forme_regionale ; quand : maintenant, 30m, 2h, 3j ou JJ/MM HH:MM)."""
         if nom not in WEEKLY_POOL:
             await ctx.send(f"❌ Event inconnu. Choix : {', '.join(WEEKLY_POOL)}")
             return
+        when = _parse_quand(quand)
+        if when is None:
+            await ctx.send("❌ Heure invalide. Exemples : `maintenant`, `30m`, `2h`, `3j`, `25/12 20:00`.")
+            return
         state["forced"] = nom
-        state["next_draw"] = _now()
-        await ctx.send(f"✅ Prochain event : **{nom}** (lancé dans moins de {TICK_SECONDS} secondes).")
+        state["next_draw"] = when
+        await ctx.send(f"✅ Prochain event : **{nom}**, tirage prévu le {when.strftime('%d/%m à %H:%M')}.")
 
     @bot.command(name="finevent")
     @is_croco()
     async def finevent(ctx):
-        """Termine l'event en cours (semaine ou Rocket)."""
+        """Termine la semaine en cours (climat, raid, formes régionales). Pour Rocket : !finrocket."""
         name = _end_current(bot)
-        if name is None and is_event_active("rocket"):
-            set_event_active("rocket", False)
-            name = "rocket"
         if name is None:
-            await ctx.send("❌ Aucun event en cours.")
+            await ctx.send("❌ Aucune semaine en cours.")
             return
-        await ctx.send(f"🏁 Event **{name}** terminé.")
+        await ctx.send(f"🏁 Semaine **{name}** terminée.")
+
+    @bot.command(name="finrocket")
+    @is_croco()
+    async def finrocket(ctx):
+        """Met fin à Rocket tout de suite : active = FALSE dans event_status."""
+        set_event_active("rocket", False)
+        await ctx.send(f"🏁 Rocket terminé. Actif en base : {is_event_active('rocket')}.")
 
     @bot.command(name="statutevent")
     @is_croco()
