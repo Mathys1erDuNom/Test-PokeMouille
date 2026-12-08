@@ -14,6 +14,8 @@ WEEK = timedelta(days=7)  #7 days     # durée climat / raid / formes régionale
 RAID_HOUR = 20
 TICK_SECONDS = 30
 START_WITH_EVENT = False       # False : aucun event au démarrage, premier tirage dans 14 jours
+# --- TEST ROCKET : à supprimer après le test (cette constante + les 3 blocs marqués "TEST ROCKET") ---
+TEST_ROCKET_DELAY = timedelta(minutes=1)  # Rocket forcé à ce délai après le lancement (None = planning normal)
 WEEKLY_POOL = ["climat", "raid", "rocket", "forme_regionale"]
 
 # État en mémoire : volontairement perdu au redémarrage (le tirage ne survit pas).
@@ -59,11 +61,17 @@ def _end_current(bot):
 
 async def _draw(bot, channel):
     _end_current(bot)
-    # Rocket jamais au premier tirage (et pas pendant son cooldown)
-    no_rocket = state["draws"] == 0 or rocket_cooldown_remaining() is not None
-    pool = [e for e in WEEKLY_POOL if e != "rocket" or not no_rocket]
+    # --- TEST ROCKET : début du bloc à supprimer après le test ---
+    if TEST_ROCKET_DELAY and state["draws"] == 0:
+        choice = "rocket"  # premier tirage forcé sur Rocket
+    # --- TEST ROCKET : pour revenir à l'original, supprimer le "if" et ce "else" au-dessus,
+    # --- puis remonter les 3 lignes du bloc else d'un niveau d'indentation (plus de if/else) ---
+    else:
+        # Rocket jamais au premier tirage (et pas pendant son cooldown)
+        no_rocket = state["draws"] == 0 or rocket_cooldown_remaining() is not None
+        pool = [e for e in WEEKLY_POOL if e != "rocket" or not no_rocket]
+        choice = random.choice(pool)
     state["draws"] += 1
-    choice = random.choice(pool)
 
     if choice == "climat":
         _start_climate(bot)
@@ -96,7 +104,8 @@ async def planner_loop(bot, channel_id):
         return
 
     # Premier tirage : immédiat si START_WITH_EVENT, sinon après un cycle complet
-    state["next_draw"] = _now() if START_WITH_EVENT else _now() + CYCLE
+    # TEST ROCKET : à remettre en "_now() + CYCLE" après le test (le "or" sert au test)
+    state["next_draw"] = _now() if START_WITH_EVENT else _now() + (TEST_ROCKET_DELAY or CYCLE)
 
     while not bot.is_closed():
         now = _now()
