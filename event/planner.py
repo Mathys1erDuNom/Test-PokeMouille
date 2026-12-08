@@ -4,6 +4,9 @@ from datetime import datetime, timedelta
 
 import pytz
 
+# --- TEST ROCKET : à supprimer après le test ---
+from BDD.event_status_db import reset_event
+# --- fin TEST ROCKET ---
 from event.event_climatique import _climate_loop
 from event.event_rocket import open_rocket_event, rocket_cooldown_remaining
 from event.forme_regionale import activate_forme_regionale, deactivate_forme_regionale
@@ -96,6 +99,9 @@ async def planner_loop(bot, channel_id):
     if state["started"]:
         return
     state["started"] = True
+    # --- TEST ROCKET : à supprimer après le test ---
+    reset_event("rocket")  # Rocket repart à zéro à chaque lancement du bot
+    # --- fin TEST ROCKET ---
 
     await bot.wait_until_ready()
     channel = bot.get_channel(channel_id)
