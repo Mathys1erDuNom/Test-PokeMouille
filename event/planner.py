@@ -15,7 +15,7 @@ RAID_HOUR = 20
 TICK_SECONDS = 30
 START_WITH_EVENT = False       # False : aucun event au démarrage, premier tirage dans 14 jours
 # --- TEST ROCKET : à supprimer après le test (cette constante + les 3 blocs marqués "TEST ROCKET") ---
-TEST_ROCKET_DELAY = timedelta(minutes=1)  # Rocket forcé à ce délai après le lancement (None = planning normal)
+TEST_ROCKET_DELAY = timedelta(minutes=10)  # Rocket forcé à ce délai après le lancement (None = planning normal)
 WEEKLY_POOL = ["climat", "raid", "rocket", "forme_regionale"]
 
 # État en mémoire : volontairement perdu au redémarrage (le tirage ne survit pas).
