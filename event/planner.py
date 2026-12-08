@@ -4,9 +4,6 @@ from datetime import datetime, timedelta
 
 import pytz
 
-# --- TEST ROCKET : à supprimer après le test ---
-from BDD.event_status_db import reset_event
-# --- fin TEST ROCKET ---
 from event.event_climatique import _climate_loop
 from event.event_rocket import open_rocket_event, rocket_cooldown_remaining
 from event.forme_regionale import activate_forme_regionale, deactivate_forme_regionale
@@ -17,8 +14,6 @@ WEEK = timedelta(days=7)  #7 days     # durée climat / raid / formes régionale
 RAID_HOUR = 20
 TICK_SECONDS = 30
 START_WITH_EVENT = False       # False : aucun event au démarrage, premier tirage dans 14 jours
-# --- TEST ROCKET : à supprimer après le test (cette constante + les 3 blocs marqués "TEST ROCKET") ---
-TEST_ROCKET_DELAY = timedelta(minutes=10)  # Rocket forcé à ce délai après le lancement (None = planning normal)
 WEEKLY_POOL = ["climat", "raid", "rocket", "forme_regionale"]
 
 # État en mémoire : volontairement perdu au redémarrage (le tirage ne survit pas).
@@ -64,16 +59,10 @@ def _end_current(bot):
 
 async def _draw(bot, channel):
     _end_current(bot)
-    # --- TEST ROCKET : début du bloc à supprimer après le test ---
-    if TEST_ROCKET_DELAY and state["draws"] == 0:
-        choice = "rocket"  # premier tirage forcé sur Rocket
-    # --- TEST ROCKET : pour revenir à l'original, supprimer le "if" et ce "else" au-dessus,
-    # --- puis remonter les 3 lignes du bloc else d'un niveau d'indentation (plus de if/else) ---
-    else:
-        # Rocket jamais au premier tirage (et pas pendant son cooldown)
-        no_rocket = state["draws"] == 0 or rocket_cooldown_remaining() is not None
-        pool = [e for e in WEEKLY_POOL if e != "rocket" or not no_rocket]
-        choice = random.choice(pool)
+    # Rocket jamais au premier tirage (et pas pendant son cooldown)
+    no_rocket = state["draws"] == 0 or rocket_cooldown_remaining() is not None
+    pool = [e for e in WEEKLY_POOL if e != "rocket" or not no_rocket]
+    choice = random.choice(pool)
     state["draws"] += 1
 
     if choice == "climat":
@@ -99,9 +88,6 @@ async def planner_loop(bot, channel_id):
     if state["started"]:
         return
     state["started"] = True
-    # --- TEST ROCKET : à supprimer après le test ---
-    reset_event("rocket")  # Rocket repart à zéro à chaque lancement du bot
-    # --- fin TEST ROCKET ---
 
     await bot.wait_until_ready()
     channel = bot.get_channel(channel_id)
@@ -110,8 +96,7 @@ async def planner_loop(bot, channel_id):
         return
 
     # Premier tirage : immédiat si START_WITH_EVENT, sinon après un cycle complet
-    # TEST ROCKET : à remettre en "_now() + CYCLE" après le test (le "or" sert au test)
-    state["next_draw"] = _now() if START_WITH_EVENT else _now() + (TEST_ROCKET_DELAY or CYCLE)
+    state["next_draw"] = _now() if START_WITH_EVENT else _now() + CYCLE
 
     while not bot.is_closed():
         now = _now()

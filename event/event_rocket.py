@@ -15,16 +15,8 @@ ROCKET_DURATION = timedelta(days=30)   # fenêtre de récupération (1 mois)
 ROCKET_COOLDOWN = timedelta(days=60)   # délai minimum avant de rappeler Rocket (2mois)
 
 
-# --- TEST ROCKET : à supprimer après le test (cette constante et le "if" ci-dessous) ---
-TEST_DISABLE_COOLDOWN = True  # True : le délai de 2 mois est ignoré pour les tests
-
-
 def rocket_cooldown_remaining():
     """Temps restant avant de pouvoir rappeler Rocket (None = disponible)."""
-    # --- TEST ROCKET : à supprimer après le test ---
-    if TEST_DISABLE_COOLDOWN:
-        return None
-    # --- fin TEST ROCKET ---
     started_at = get_event_started_at("rocket")
     if started_at is None:
         return None

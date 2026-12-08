@@ -50,10 +50,3 @@ def set_event_active(event_name: str, active: bool, ends_at=None) -> None:
     """, (event_name, active, ends_at, active))
     conn.commit()
 
-
-# --- TEST ROCKET : à supprimer après le test ---
-def reset_event(event_name: str) -> None:
-    """Supprime la ligne : inactif et sans started_at (donc sans cooldown)."""
-    cur.execute("DELETE FROM event_status WHERE event_name = %s", (event_name,))
-    conn.commit()
-# --- fin TEST ROCKET ---
