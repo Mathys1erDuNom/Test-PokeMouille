@@ -1218,8 +1218,9 @@ with open(badges_file, "r", encoding="utf-8") as f:
 # Setup du module badge
 setup_badges(bot, full_badge_data)
 
-from event.actu import setup_actu
-setup_actu(bot,cur)
+# Événement actu désactivé (module event/actu.py conservé) : décommenter pour réactiver
+# from event.actu import setup_actu
+# setup_actu(bot,cur)
 
 
 setupxp(bot)
