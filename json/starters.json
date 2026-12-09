@@ -178,6 +178,58 @@
             "name": "Roselia",
             "file": "pokemon_gen3_normal.json"
         }
+    },
+    {
+        "name": "Pichu",
+        "type": [
+            "electrique"
+        ],
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/172.png",
+        "attacks": [
+            "Torgnoles",
+            "Poing Eclair"
+        ],
+        "stats": {
+            "hp": 20,
+            "attack": 40,
+            "defense": 15,
+            "special_attack": 35,
+            "special_defense": 35,
+            "speed": 60
+        },
+        "current_xp": 0,
+        "xp_evo": 205,
+        "evo": {
+            "name": "Pikachu",
+            "file": "pokemon_gen1_normal.json"
+        }
+    },
+    {
+        "name": "Marcacrin",
+        "type": [
+            "glace",
+            "sol"
+        ],
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/220.png",
+        "attacks": [
+            "Coup dBoule",
+            "Charge",
+            "Plaquage"
+        ],
+        "stats": {
+            "hp": 50,
+            "attack": 50,
+            "defense": 40,
+            "special_attack": 30,
+            "special_defense": 30,
+            "speed": 50
+        },
+        "current_xp": 0,
+        "xp_evo": 250,
+        "evo": {
+            "name": "Cochignon",
+            "file": "pokemon_gen2_normal.json"
+        }
     }
 
   
