@@ -3,6 +3,7 @@ Le joueur en choisit un (IV aléatoires) qui rejoint son équipe. Réservé aux 
 import json
 import os
 import random
+import time
 
 import discord
 from discord.ui import View, Button
@@ -12,6 +13,9 @@ from utils import generate_ivs, apply_ivs
 
 STARTER_CHOICES = 3 # nombre de choix
 SHINY_RATE = 1 / 6  # taux de shiny 
+STARTER_COOLDOWN = 5 * 3600  # secondes avant de pouvoir relancer !starter après un choix non fait
+# shortcut: cooldown en mémoire, perdu au redémarrage du bot, stocker en base si ça doit tenir
+_starter_blocked_until = {}  # user_id (str) -> timestamp
 _json_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "json")
 _json_path = os.path.join(_json_dir, "starters.json")
 _shiny_json_path = os.path.join(_json_dir, "starter_shiny.json")
@@ -61,6 +65,8 @@ class StarterView(View):
             self.add_item(StarterButton(poke))
 
     async def on_timeout(self):
+        # on_timeout n'est appelé que si aucun choix n'a été fait (view.stop() sinon)
+        _starter_blocked_until[str(self.user_id)] = time.time() + STARTER_COOLDOWN
         for item in self.children:
             item.disabled = True
 
@@ -74,6 +80,11 @@ def setup_starter(bot):
         """Choisis ton Pokémon de départ parmi 3 au hasard (uniquement si tu n'en as aucun)."""
         if get_new_captures(str(ctx.author.id)):
             await ctx.send(f"❌ {ctx.author.mention}, tu as déjà un Pokémon : `!starter` est réservé aux joueurs sans Pokémon.")
+            return
+        until = _starter_blocked_until.get(str(ctx.author.id), 0)
+        if time.time() < until:
+            minutes = int((until - time.time()) // 60)
+            await ctx.send(f"⏳ {ctx.author.mention}, tu n'as rien choisi la dernière fois : reviens dans {minutes // 60}h{minutes % 60:02d}.")
             return
         if not starters:
             await ctx.send("❌ Aucun Pokémon de départ n'est configuré (json/starters.json).")
