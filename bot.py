@@ -1400,8 +1400,9 @@ setup_croco_event(
 
 setup_inventory(bot)
 
-from shop.receleur import setup_receleur
-setup_receleur(bot)
+# Receleur désactivé (!receleur) : décommenter pour réactiver
+# from shop.receleur import setup_receleur
+# setup_receleur(bot)
 setup_region(bot)
 setup_regions()
 

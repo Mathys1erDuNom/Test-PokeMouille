@@ -32,6 +32,24 @@ def load_shiny_starters() -> dict:
         return {p["name"].removesuffix("_shiny"): p for p in json.load(f)}
 
 
+def starter_embed(poke: dict, is_shiny: bool) -> discord.Embed:
+    s = poke["stats"]
+    embed = discord.Embed(
+        title=f"{'✨ ' if is_shiny else ''}{poke['name'].removesuffix('_shiny')}",
+        color=0xF1C40F if is_shiny else 0x5865F2,
+    )
+    embed.set_image(url=poke["image"])
+    embed.add_field(name="Type", value=", ".join(t.capitalize() for t in poke["type"]), inline=True)
+    embed.add_field(name="Attaques", value="\n".join(poke["attacks"]), inline=True)
+    embed.add_field(
+        name="Stats",
+        value=(f"PV {s['hp']} · Attaque {s['attack']} · Défense {s['defense']} · "
+               f"Atk. Spé {s['special_attack']} · Déf. Spé {s['special_defense']} · Vitesse {s['speed']}"),
+        inline=False,
+    )
+    return embed
+
+
 class StarterButton(Button):
     def __init__(self, poke: dict):
         super().__init__(label=poke["name"], style=discord.ButtonStyle.primary)
@@ -94,10 +112,8 @@ def setup_starter(bot):
         for p in random.sample(starters, min(STARTER_CHOICES, len(starters))):
             is_shiny = random.random() < SHINY_RATE and p["name"] in shiny_starters
             choices.append((shiny_starters[p["name"]] if is_shiny else p, is_shiny))
-        names = "\n".join(
-            f"• **{'✨ ' if s else ''}{p['name']}**" for p, s in choices
-        )
         await ctx.send(
-            f"🎁 {ctx.author.mention}, choisis ton Pokémon de départ :\n{names}",
+            f"🎁 {ctx.author.mention}, choisis ton Pokémon de départ (2 minutes) :",
+            embeds=[starter_embed(p, s) for p, s in choices],
             view=StarterView(ctx.author.id, [p for p, _ in choices]),
         )
