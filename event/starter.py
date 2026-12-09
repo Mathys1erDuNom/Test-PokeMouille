@@ -1,5 +1,4 @@
-"""Event Starter : !starter propose 3 Pokémon tirés au hasard dans json/starters.json.
-Le joueur en choisit un (IV aléatoires) qui rejoint son équipe. Réservé aux joueurs sans Pokémon."""
+
 import json
 import os
 import random
